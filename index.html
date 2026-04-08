@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Edmund Kwabena Opoku | Student Leader</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<!-- Favicon (modern setup) -->
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+<link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES & RESET
+    ============================================================ */
+    :root {
+      --bg-primary: #0a192f;
+      --bg-secondary: #112240;
+      --bg-card: #0d2137;
+      --accent-teal: #64ffda;
+      --accent-gold: #f0c040;
+      --text-primary: #e6f1ff;
+      --text-secondary: #8892b0;
+      --text-muted: #4a5568;
+      --border: rgba(100, 255, 218, 0.15);
+      --shadow: 0 10px 40px rgba(0,0,0,0.4);
+      --nav-height: 72px;
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f0f4fc;
+      --bg-secondary: #dce6f5;
+      --bg-card: #ffffff;
+      --text-primary: #0a192f;
+      --text-secondary: #334155;
+      --text-muted: #94a3b8;
+      --border: rgba(10, 25, 47, 0.12);
+      --shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       SCROLLBAR
+    ============================================================ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-teal); border-radius: 3px; }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--accent-teal);
+      opacity: 0.4;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.08);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .btn:hover::after { opacity: 1; }
+
+    .btn-primary {
+      background: var(--accent-teal);
+      color: #0a192f;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(100,255,218,0.3); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-teal);
+      border-color: var(--accent-teal);
+    }
+    .btn-outline:hover { background: rgba(100,255,218,0.08); transform: translateY(-3px); }
+
+    /* ============================================================
+       SCROLL REVEAL ANIMATION
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: var(--bg-primary);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent-teal); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 8px 14px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-links a:hover { color: var(--accent-teal); background: rgba(100,255,218,0.07); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    /* Theme toggle */
+    .theme-toggle {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .theme-toggle:hover { color: var(--accent-teal); border-color: var(--accent-teal); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      border: none;
+      background: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: var(--nav-height);
+      background: var(--bg-primary);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--accent-teal); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--nav-height);
+    }
+
+    /* Animated grid background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(100,255,218,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100,255,218,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: rgba(100,255,218,0.06);
+      top: -150px; right: -100px;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: rgba(240,192,64,0.05);
+      bottom: -100px; left: -50px;
+      animation-delay: -4s;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(100,255,218,0.08);
+      border: 1px solid rgba(100,255,218,0.25);
+      color: var(--accent-teal);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-tag i { font-size: 0.75rem; }
+
+    .hero-name {
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero-name .highlight {
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+      font-style: italic;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 44px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column;
+      align-items: center; gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 1;
+      animation: scrollBounce 2.5s ease-in-out infinite;
+    }
+    .hero-scroll i { font-size: 1rem; color: var(--accent-teal); }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about { background: var(--bg-secondary); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--bg-card);
+    }
+    .about-image-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(100,255,218,0.15), transparent);
+    }
+    .about-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 16px;
+      background: linear-gradient(160deg, var(--bg-secondary), var(--bg-card));
+    }
+    .about-img-placeholder i {
+      font-size: 5rem;
+      color: var(--accent-teal);
+      opacity: 0.35;
+    }
+    .about-img-placeholder span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .about-deco-border {
+      position: absolute;
+      bottom: -16px; right: -16px;
+      width: 75%; height: 75%;
+      border: 2px solid var(--accent-teal);
+      border-radius: 16px;
+      opacity: 0.2;
+      z-index: -1;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 24px; left: -20px;
+      background: var(--accent-gold);
+      color: #0a192f;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(240,192,64,0.35);
+      line-height: 1.3;
+    }
+
+    .about-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .about-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .about-meta-item i { color: var(--accent-teal); font-size: 1rem; }
+
+    .about-bio { color: var(--text-secondary); font-size: 0.97rem; line-height: 1.85; }
+    .about-bio p + p { margin-top: 16px; }
+
+    /* ============================================================
+       LEADERSHIP SECTION
+    ============================================================ */
+    #leadership { background: var(--bg-primary); }
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-top: 56px;
+    }
+
+    .leadership-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .leadership-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold));
+    }
+    .leadership-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      border-color: rgba(100,255,218,0.3);
+    }
+
+    .card-icon {
+      width: 60px; height: 60px;
+      border-radius: 14px;
+      background: rgba(100,255,218,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      color: var(--accent-teal);
+      margin-bottom: 24px;
+      transition: background var(--transition);
+    }
+    .leadership-card:hover .card-icon { background: rgba(100,255,218,0.2); }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .card-org {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-duration {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .card-duration i { color: var(--accent-gold); }
+    .card-tag {
+      background: rgba(240,192,64,0.12);
+      color: var(--accent-gold);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    /* ============================================================
+       VISION SECTION
+    ============================================================ */
+    #vision { background: var(--bg-secondary); }
+
+    .vision-header { text-align: center; margin-bottom: 64px; }
+    .vision-header .section-label { justify-content: center; }
+    .vision-header .section-label::after { display: none; }
+    .vision-header .section-subtitle { margin: 0 auto; text-align: center; }
+
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 72px;
+    }
+
+    .vision-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .vision-card:hover { transform: translateY(-6px); border-color: rgba(100,255,218,0.3); }
+
+    .vision-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(100,255,218,0.12), rgba(240,192,64,0.08));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 20px;
+      border: 1.5px solid rgba(100,255,218,0.2);
+    }
+    .vision-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .vision-card-text {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* Counters */
+    .counters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .counter-item {
+      background: var(--bg-card);
+      padding: 44px 32px;
+      text-align: center;
+    }
+    .counter-number {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent-teal);
+      line-height: 1;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .counter-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       GALLERY SECTION
+    ============================================================ */
+    #gallery { background: var(--bg-primary); }
+
+    .gallery-header { margin-bottom: 48px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 200px;
+      gap: 12px;
+    }
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-card);
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+    .gallery-item:nth-child(2) { grid-column: span 4; }
+    .gallery-item:nth-child(3) { grid-column: span 3; }
+    .gallery-item:nth-child(4) { grid-column: span 3; }
+    .gallery-item:nth-child(5) { grid-column: span 4; }
+    .gallery-item:nth-child(6) { grid-column: span 5; grid-row: span 2; }
+    .gallery-item:nth-child(7) { grid-column: span 7; }
+
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+      transition: transform var(--transition);
+    }
+    .gallery-item:hover .gallery-placeholder { transform: scale(1.04); }
+    .gallery-placeholder i { font-size: 2rem; color: var(--accent-teal); opacity: 0.4; }
+    .gallery-placeholder span { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,25,47,0.85), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex; align-items: flex-end;
+      padding: 20px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay-text { font-size: 0.82rem; font-weight: 700; color: var(--accent-teal); }
+
+    /* ============================================================
+       TESTIMONIALS SECTION
+    ============================================================ */
+    #testimonials { background: var(--bg-secondary); }
+
+    .testimonials-header { text-align: center; margin-bottom: 60px; }
+    .testimonials-header .section-label { justify-content: center; }
+    .testimonials-header .section-label::after { display: none; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      position: relative;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .testimonial-card:hover { transform: translateY(-6px); border-color: rgba(100,255,218,0.25); }
+
+    .quote-icon {
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--accent-teal);
+      opacity: 0.15;
+      font-family: Georgia, serif;
+      position: absolute;
+      top: 20px; left: 28px;
+    }
+
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0a192f;
+      flex-shrink: 0;
+    }
+    .author-name { font-weight: 700; font-size: 0.92rem; }
+    .author-role { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .stars { color: var(--accent-gold); font-size: 0.75rem; margin-bottom: 16px; }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact { background: var(--bg-primary); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    /* Social Cards matching contact style */
+.social-cards {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.social-card i {
+  font-size: 1.2rem;
+}
+
+/* Hover effect */
+.social-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* WhatsApp color */
+.social-card.whatsapp {
+  background-color: #25D366;
+}
+
+/* Instagram gradient */
+.social-card.instagram {
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+
+    .contact-info-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; }
+    .contact-info-desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 36px; }
+
+    .contact-list { display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; }
+    .contact-list-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .contact-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: rgba(100,255,218,0.08);
+      border: 1px solid rgba(100,255,218,0.18);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-teal);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-detail-value { font-size: 0.9rem; font-weight: 600; margin-top: 2px; }
+
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      transition: all var(--transition);
+    }
+    .social-link:hover { color: var(--accent-teal); border-color: var(--accent-teal); background: rgba(100,255,218,0.07); transform: translateY(-3px); }
+
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.05em; }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      resize: vertical;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text-muted); }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 3px rgba(100,255,218,0.1);
+    }
+
+    .form-success {
+      display: none;
+      background: rgba(100,255,218,0.1);
+      border: 1px solid rgba(100,255,218,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      color: var(--accent-teal);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 60px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand-name { font-size: 1.25rem; font-weight: 900; margin-bottom: 12px; }
+    .footer-brand-name span { color: var(--accent-teal); }
+    .footer-brand-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.75; }
+    .footer-motto {
+      margin-top: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+      opacity: 0.8;
+    }
+
+    .footer-col-title { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 20px; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { font-size: 0.88rem; color: var(--text-muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--accent-teal); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy { font-size: 0.82rem; color: var(--text-muted); }
+    .footer-copy span { color: var(--accent-teal); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-image-wrap { max-width: 380px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 160px;
+      }
+      .gallery-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+
+      .gallery-img {
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+       display: block;
+     }
+
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons { flex-direction: column; }
+      .btn { justify-content: center; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(n) { grid-column: span 1; }
+    }
+
+    /* ============================================================
+       ACTIVE NAV LINK
+    ============================================================ */
+    .nav-links a.active { color: var(--accent-teal); }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">EK<span>O</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#leadership" class="mobile-link">Leadership</a>
+    <a href="#vision" class="mobile-link">Vision</a>
+    <a href="#gallery" class="mobile-link">Gallery</a>
+    <a href="#testimonials" class="mobile-link">Testimonials</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container hero-content">
+      <div class="hero-tag reveal">
+        <i class="fas fa-star"></i>
+        University of Education, Winneba
+      </div>
+      <h1 class="hero-name reveal delay-1">
+        Edmund<br />
+        <span class="highlight">Kwabena Opoku</span>
+      </h1>
+      <p class="hero-subtitle reveal delay-2">Student Leader &nbsp;|&nbsp; Advocate &nbsp;|&nbsp; Visionary</p>
+      <p class="hero-tagline reveal delay-3">
+        "Leading with purpose, empowering students,<br />and shaping the future."
+      </p>
+      <div class="hero-buttons reveal delay-4">
+        <a href="#leadership" class="btn btn-primary">
+          <i class="fas fa-briefcase"></i> View Portfolio
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          <i class="fas fa-envelope"></i> Contact
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Image -->
+        <div class="about-image-wrap reveal-left">
+          <div class="about-image-frame">
+            <img src="images/myphoto.jpg" alt="Edmund Kwabena Opoku" class="about-img">
+          </div>
+          <div class="about-deco-border"></div>
+          <div class="about-badge">
+            Student Leader<br />UEW, Winneba
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="reveal-right">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title">A Leader Forged<br />in Purpose & Passion</h2>
+
+          <div class="about-meta">
+            <div class="about-meta-item">
+              <i class="fas fa-university"></i>
+              <span>University of Education, Winneba</span>
+            </div>
+            <div class="about-meta-item">
+              <i class="fas fa-graduation-cap"></i>
+              <span>Mfantsipim School Alumnus</span>
+            </div>
+            <div class="about-meta-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Ghana, West Africa</span>
+            </div>
+          </div>
+
+          <div class="about-bio">
+            <p>Edmund Kwabena Opoku is a dynamic and purpose-driven student leader at the University of Education, Winneba (UEW). Shaped by the rich tradition of excellence at Mfantsipim School, Edmund brings an unwavering commitment to service, innovation, and youth empowerment to every role he occupies.</p>
+            <p>As President of the Faculty of Health, Allied Sciences and Home Economics Education, Edmund champions academic excellence, student welfare, and faculty development ensuring that every student's voice is heard and amplified at the highest levels of institutional governance.</p>
+            <p>Simultaneously, his presidency of Harakati Za Muungano (UEW Chapter) reflects his deep belief in Pan-African unity, cultural identity, and collaborative leadership across student communities. Edmund envisions a generation of students who are not just academically equipped but socially conscious and globally competitive.</p>
+          </div>
+
+          <br />
+          <a href="#leadership" class="btn btn-outline" style="margin-top: 8px;">
+            <i class="fas fa-arrow-right"></i> Read More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LEADERSHIP SECTION
+  ============================================================ -->
+  <section id="leadership" class="section">
+    <div class="container">
+      <p class="section-label reveal">Positions Held</p>
+      <h2 class="section-title reveal delay-1">Leadership &amp; Roles</h2>
+      <p class="section-subtitle reveal delay-2">
+        Serving with integrity, leading with vision, and impacting lives through dedicated student governance.
+      </p>
+
+      <div class="leadership-grid">
+
+        <!-- Card 1 -->
+        <div class="leadership-card reveal delay-1">
+          <div class="card-icon"><i class="fas fa-heartbeat"></i></div>
+          <h3 class="card-title">Faculty President — Health, Allied Sciences &amp; Home Economics Education</h3>
+          <p class="card-org">University of Education, Winneba</p>
+          <p class="card-desc">
+            Serving as the highest student representative within the Faculty, Edmund advocates for improved academic resources, student welfare policies, and curriculum development. He bridges the gap between student needs and faculty administration, fostering a collaborative learning environment.
+          </p>
+          <div class="card-footer">
+            <span class="card-duration"><i class="fas fa-clock"></i> Current Position</span>
+            <span class="card-tag">Active</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="leadership-card reveal delay-2">
+          <div class="card-icon"><i class="fas fa-globe-africa"></i></div>
+          <h3 class="card-title">President — Harakati Za Muungano (UEW Chapter)</h3>
+          <p class="card-org">University of Education, Winneba</p>
+          <p class="card-desc">
+            At the helm of the UEW chapter of Harakati Za Muungano, Edmund drives cultural unity, Pan-African consciousness, and youth mobilisation. Through events, dialogues, and outreach, he fosters solidarity and shared identity among diverse student groups across the university.
+          </p>
+          <div class="card-footer">
+            <span class="card-duration"><i class="fas fa-clock"></i> Current Position</span>
+            <span class="card-tag">Active</span>
+          </div>
+        </div>
+
+        <!-- Card 3 — Mfantsipim -->
+        <div class="leadership-card reveal delay-3">
+          <div class="card-icon"><i class="fas fa-award"></i></div>
+          <h3 class="card-title">Alumnus — Mfantsipim School</h3>
+          <p class="card-org">Mfantsipim School, Cape Coast</p>
+          <p class="card-desc">
+            Mfantsipim School, one of Ghana's most prestigious secondary institutions instilled in Edmund the values of discipline, excellence, and servant leadership. These formative years laid the foundation for his collegiate achievements and commitment to community impact.
+          </p>
+          <div class="card-footer">
+            <span class="card-duration"><i class="fas fa-history"></i> Foundation Years</span>
+            <span class="card-tag">Alumni</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VISION SECTION
+  ============================================================ -->
+  <section id="vision" class="section">
+    <div class="container">
+      <div class="vision-header">
+        <p class="section-label">Mission &amp; Values</p>
+        <h2 class="section-title reveal">Vision &amp; Impact</h2>
+        <p class="section-subtitle reveal delay-1">
+          Guided by purpose and driven by impact building communities, amplifying student voices, and creating lasting change.
+        </p>
+      </div>
+
+      <div class="vision-grid">
+        <div class="vision-card reveal delay-1">
+          <div class="vision-icon">🎯</div>
+          <h3 class="vision-card-title">Purpose-Driven Leadership</h3>
+          <p class="vision-card-text">Every decision anchored in the best interest of students, with clarity of mission and unwavering focus on outcomes that matter.</p>
+        </div>
+        <div class="vision-card reveal delay-2">
+          <div class="vision-icon">🤝</div>
+          <h3 class="vision-card-title">Inclusive Community</h3>
+          <p class="vision-card-text">Building bridges across faculties, cultures, and backgrounds creating a united, supportive, and empowered student body.</p>
+        </div>
+        <div class="vision-card reveal delay-3">
+          <div class="vision-icon">🌍</div>
+          <h3 class="vision-card-title">Pan-African Vision</h3>
+          <p class="vision-card-text">Championing African identity, cultural pride, and continental solidarity through education, dialogue, and collective action.</p>
+        </div>
+        <div class="vision-card reveal delay-4">
+          <div class="vision-icon">💡</div>
+          <h3 class="vision-card-title">Innovation &amp; Growth</h3>
+          <p class="vision-card-text">Embracing creative solutions, new ideas, and forward-thinking approaches to student governance and campus development.</p>
+        </div>
+      </div>
+
+      <!-- Animated Counters -->
+      <div class="counters-grid">
+        <div class="counter-item">
+          <div class="counter-number" data-target="500">0</div>
+          <div class="counter-label">Students Impacted</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-number" data-target="20">0</div>
+          <div class="counter-label">Events Organized</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-number" data-target="2">0</div>
+          <div class="counter-label">Leadership Positions</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-number" data-target="100">0</div>
+          <div class="counter-label">% Commitment</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     GALLERY SECTION
+============================================================ -->
+<section id="gallery" class="section">
+  <div class="container">
+
+    <div class="gallery-header">
+      <p class="section-label reveal">Highlights</p>
+      <h2 class="section-title reveal delay-1">Gallery &amp; Moments</h2>
+      <p class="section-subtitle reveal delay-2">
+        Captured moments of leadership, engagement, and community impact.
+      </p>
+    </div>
+
+    <div class="gallery-grid reveal delay-1">
+
+      <div class="gallery-item">
+        <img src="images/gallery1.jpg" alt="Faculty Leadership Summit" class="gallery-img">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-text">Leadership Hangout</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/gallery2.jpg" alt="Public Address" class="gallery-img">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-text">Public Address</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/gallery3.jpg" alt="Harakati Programme" class="gallery-img">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-text">Leadership Hangout</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/gallery4.jpg" alt="Stakeholder Engagement" class="gallery-img">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-text">Award Recognition</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/gallery5.jpg" alt="Academic Ceremony" class="gallery-img">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-text">Academic Ceremony</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/gallery6.jpg" alt="Award Recognition" class="gallery-img">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-text">Spotlight Moments</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/gallery7.jpg" alt="Student Workshop" class="gallery-img">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-text">Harakati Programme</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- ============================================================
+       TESTIMONIALS SECTION
+  ============================================================ -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <div class="testimonials-header">
+        <p class="section-label">What People Say</p>
+        <h2 class="section-title reveal">Testimonials</h2>
+        <p class="section-subtitle reveal delay-1" style="margin:0 auto; text-align:center;">
+          Voices from peers, colleagues, and mentors who've witnessed Edmund's leadership journey.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card reveal delay-1">
+          <div class="quote-icon">"</div>
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            Edmund has demonstrated exceptional leadership within the Faculty. His ability to listen, advocate, and act on behalf of students is remarkable. He approaches every challenge with maturity, vision, and genuine concern for the student community's well-being.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PA</div>
+            <div>
+              <div class="author-name">Dr. Prince Amoah</div>
+              <div class="author-role">Senior Lecturer, UEW</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal delay-2">
+          <div class="quote-icon">"</div>
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            As a fellow student leader, I can attest to Edmund's relentless drive and passion. Under his stewardship, Harakati Za Muungano at UEW has grown significantly — organising impactful programs that resonate deeply with students' cultural identities and collective aspirations.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AE</div>
+            <div>
+              <div class="author-name">Ayisi Emmanuel</div>
+              <div class="author-role">Student Representative, UEW</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal delay-3">
+          <div class="quote-icon">"</div>
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            What sets Edmund apart is his character. A true Mfantsipim product — disciplined, articulate, and service-oriented. He leads not for titles or recognition, but because he genuinely wants to see others succeed. That is the mark of a truly great leader.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">LW</div>
+            <div>
+              <div class="author-name">LEDI WISE</div>
+              <div class="author-role">Alumni, Mfantsipim School</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Info -->
+        <div class="reveal-left">
+          <p class="section-label">Get In Touch</p>
+          <h2 class="contact-info-title">Let's Connect &amp; Collaborate</h2>
+          <p class="contact-info-desc">
+            Whether you're a fellow student leader, an academic stakeholder, or someone passionate about youth empowerment, Edmund welcomes your message. Together, we lead better.
+          </p>
+
+          <ul class="contact-list">
+            <li class="contact-list-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="contact-detail-label">Email</div>
+                <div class="contact-detail-value">eo7033258@gmail.com</div>
+              </div>
+            </li>
+            <li class="contact-list-item">
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <div class="contact-detail-label">Phone</div>
+                <div class="contact-detail-value">+233 20 118 0218</div>
+              </div>
+            </li>
+            <li class="contact-list-item">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <div class="contact-detail-label">Location</div>
+                <div class="contact-detail-value">Winneba, Central Region, Ghana</div>
+              </div>
+            </li>
+          </ul>
+
+           <!-- Social Cards -->
+        <div class="social-cards">
+          <!-- WhatsApp -->
+          <a href="https://wa.me/233201180218" target="_blank" class="social-card whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            <span>+233 20 118 0218</span>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com/eddie_kayyyyyyy" target="_blank" class="social-card instagram">
+            <i class="fab fa-instagram"></i>
+            <span>@eddie_kayyyyyyy</span>
+          </a>
+        </div>
+
+
+          
+        </div>
+
+       <!-- Form -->
+<div class="reveal-right">
+  <div class="contact-form" id="contactFormWrapper">
+    <form id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" name="name" id="name" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" name="email" id="email" placeholder="Your email" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" name="subject" id="subject" placeholder="What's this about?" required />
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea name="message" id="message" rows="6" placeholder="Your message..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="align-self:flex-start;">
+        <i class="fas fa-paper-plane"></i> Send Message
+      </button>
+      <div class="form-success" id="formSuccess" style="display:none;">
+        <i class="fas fa-check-circle" style="font-size:1.5rem; display:block; margin-bottom:8px;"></i>
+        Message sent successfully! Edmund will respond shortly.
+      </div>
+    </form>
+  </div>
+</div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Edmund <span>Kwabena Opoku</span></div>
+          <p class="footer-brand-desc">
+            Student leader, advocate, and visionary at the University of Education, Winneba. Committed to excellence, unity, and purposeful service.
+          </p>
+          <p class="footer-motto">"Service before self; excellence in all things."</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#vision">Vision</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Affiliations</h4>
+          <ul class="footer-links">
+            <li><a href="#">University of Education, Winneba</a></li>
+            <li><a href="#">Faculty of Health &amp; Allied Sciences</a></li>
+            <li><a href="#">Harakati Za Muungano</a></li>
+            <li><a href="#">Mfantsipim School Alumni</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2026 <span>Edmund Kwabena Opoku</span>. All rights reserved.
+        </p>
+        
+      </div>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+
+  <!-- Keep SDK in HTML or load it in main.js dynamically -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- Your main JS -->
+<script type="text/javascript" src="contact.js"></script>
+
+ 
+</body>
+</html>
